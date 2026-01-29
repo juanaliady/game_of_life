@@ -24,7 +24,15 @@ class _QuestScreenState extends State<QuestScreen> {
   bool _isRepeated = false;
   List<int> _selectedDays = []; // 0=Mon, 1=Tue, ..., 6=Sun
 
-  final List<String> _dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  final List<String> _dayNames = [
+    'Mon',
+    'Tue',
+    'Wed',
+    'Thu',
+    'Fri',
+    'Sat',
+    'Sun'
+  ];
 
   @override
   void dispose() {
@@ -62,19 +70,19 @@ class _QuestScreenState extends State<QuestScreen> {
     );
 
     gameService.createQuest(newQuest);
-    
+
     // If this is a repeated quest and today is one of the scheduled days, generate it now
     if (_isRepeated && _selectedDays.isNotEmpty) {
       final now = DateTime.now();
       final todayWeekday = now.weekday - 1; // 0=Monday, ..., 6=Sunday
-      
+
       if (_selectedDays.contains(todayWeekday)) {
         // Generate the daily version immediately
         gameService.generateRepeatedQuestsForToday();
         storageService.saveLastGenerationDate(DateTime.now());
       }
     }
-    
+
     storageService.saveQuests(gameService.allQuests);
 
     // Clear form
@@ -313,8 +321,7 @@ class _QuestScreenState extends State<QuestScreen> {
                     decoration: InputDecoration(
                       hintText: 'Quest title (e.g., "Go for a run")',
                       hintStyle: const TextStyle(color: Colors.white54),
-                      prefixIcon:
-                          const Icon(Icons.edit, color: Colors.amber),
+                      prefixIcon: const Icon(Icons.edit, color: Colors.amber),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -353,8 +360,7 @@ class _QuestScreenState extends State<QuestScreen> {
                               .toList(),
                           onChanged: (value) {
                             if (value != null) {
-                              setDialogState(
-                                  () => _selectedZone = value);
+                              setDialogState(() => _selectedZone = value);
                             }
                           },
                         ),
@@ -368,11 +374,16 @@ class _QuestScreenState extends State<QuestScreen> {
                           decoration: InputDecoration(
                             labelText: 'Rarity',
                             labelStyle: const TextStyle(color: Colors.amber),
-                            prefixIcon: const Icon(Icons.star,
-                                color: Colors.amber),
+                            prefixIcon:
+                                const Icon(Icons.star, color: Colors.amber),
                           ),
-                          items: ['common', 'uncommon', 'rare', 'epic',
-                              'legendary']
+                          items: [
+                            'common',
+                            'uncommon',
+                            'rare',
+                            'epic',
+                            'legendary'
+                          ]
                               .map((rarity) => DropdownMenuItem(
                                     value: rarity,
                                     child: Text(rarity),
@@ -380,8 +391,7 @@ class _QuestScreenState extends State<QuestScreen> {
                               .toList(),
                           onChanged: (value) {
                             if (value != null) {
-                              setDialogState(
-                                  () => _selectedRarity = value);
+                              setDialogState(() => _selectedRarity = value);
                             }
                           },
                         ),
@@ -396,8 +406,7 @@ class _QuestScreenState extends State<QuestScreen> {
                         child: _buildNumberInput(
                           label: 'Base XP',
                           value: _baseXP,
-                          onChanged: (v) =>
-                              setDialogState(() => _baseXP = v),
+                          onChanged: (v) => setDialogState(() => _baseXP = v),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -405,8 +414,7 @@ class _QuestScreenState extends State<QuestScreen> {
                         child: _buildNumberInput(
                           label: 'Base Gold',
                           value: _baseGold,
-                          onChanged: (v) =>
-                              setDialogState(() => _baseGold = v),
+                          onChanged: (v) => setDialogState(() => _baseGold = v),
                         ),
                       ),
                     ],
@@ -481,8 +489,7 @@ class _QuestScreenState extends State<QuestScreen> {
                   if (_titleController.text.isEmpty) {
                     ScaffoldMessenger.of(dialogContext).showSnackBar(
                       const SnackBar(
-                          content:
-                              Text('Please enter a quest title')),
+                          content: Text('Please enter a quest title')),
                     );
                     return;
                   }
@@ -491,8 +498,8 @@ class _QuestScreenState extends State<QuestScreen> {
                   Navigator.pop(dialogContext);
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                        content: Text(
-                            'Quest "${_titleController.text}" created!')),
+                        content:
+                            Text('Quest "${_titleController.text}" created!')),
                   );
                 },
                 icon: const Icon(Icons.add),
@@ -559,12 +566,12 @@ class _QuestScreenState extends State<QuestScreen> {
     return Card(
       color: const Color(0xFF1F2937),
       margin: const EdgeInsets.only(bottom: 12),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -590,8 +597,10 @@ class _QuestScreenState extends State<QuestScreen> {
                       ),
                       const SizedBox(height: 6),
                       Container(
-                        constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.3),
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        constraints: BoxConstraints(
+                            maxWidth: MediaQuery.of(context).size.width * 0.3),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: Colors.amber.withOpacity(0.2),
                           borderRadius: BorderRadius.circular(4),
@@ -646,7 +655,8 @@ class _QuestScreenState extends State<QuestScreen> {
               children: [
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => _showQuestDetails(context, quest, gameService, storageService),
+                    onPressed: () => _showQuestDetails(
+                        context, quest, gameService, storageService),
                     icon: const Icon(Icons.info_outline, size: 18),
                     label: const Text('Details'),
                   ),
@@ -654,7 +664,8 @@ class _QuestScreenState extends State<QuestScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => _showEditQuestDialog(context, quest, gameService, storageService),
+                    onPressed: () => _showEditQuestDialog(
+                        context, quest, gameService, storageService),
                     icon: const Icon(Icons.edit, size: 18),
                     label: const Text('Edit'),
                   ),
@@ -662,7 +673,8 @@ class _QuestScreenState extends State<QuestScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => _showDeleteConfirmation(context, quest, gameService, storageService),
+                    onPressed: () => _showDeleteConfirmation(
+                        context, quest, gameService, storageService),
                     icon: const Icon(Icons.delete, size: 18),
                     label: const Text('Delete'),
                     style: OutlinedButton.styleFrom(
@@ -694,7 +706,8 @@ class _QuestScreenState extends State<QuestScreen> {
                           SizedBox(width: 8),
                           Text(
                             'Quest Expired',
-                            style: TextStyle(color: Colors.orange, fontSize: 12),
+                            style:
+                                TextStyle(color: Colors.orange, fontSize: 12),
                           ),
                         ],
                       ),
@@ -778,12 +791,12 @@ class _QuestScreenState extends State<QuestScreen> {
 
   String _getDateLabel(DateTime? dueDate) {
     if (dueDate == null) return 'No Date';
-    
+
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final tomorrow = today.add(const Duration(days: 1));
     final questDate = DateTime(dueDate.year, dueDate.month, dueDate.day);
-    
+
     if (questDate == today) {
       return 'Today';
     } else if (questDate == tomorrow) {
@@ -793,7 +806,8 @@ class _QuestScreenState extends State<QuestScreen> {
     }
   }
 
-  void _showQuestDetails(BuildContext context, Quest quest, GameService gameService, StorageService storageService) {
+  void _showQuestDetails(BuildContext context, Quest quest,
+      GameService gameService, StorageService storageService) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -809,11 +823,16 @@ class _QuestScreenState extends State<QuestScreen> {
             children: [
               _buildDetailRow('Title', quest.title),
               const SizedBox(height: 12),
-              _buildDetailRow('Description', quest.description.isEmpty ? '(No description)' : quest.description),
+              _buildDetailRow(
+                  'Description',
+                  quest.description.isEmpty
+                      ? '(No description)'
+                      : quest.description),
               const SizedBox(height: 12),
               _buildDetailRow('Stat', quest.primaryStat),
               const SizedBox(height: 12),
-              _buildDetailRow('Rarity', quest.rarity.toString().split('.').last),
+              _buildDetailRow(
+                  'Rarity', quest.rarity.toString().split('.').last),
               const SizedBox(height: 12),
               _buildDetailRow('XP Reward', '${quest.getXPReward()}'),
               const SizedBox(height: 12),
@@ -821,13 +840,24 @@ class _QuestScreenState extends State<QuestScreen> {
               const SizedBox(height: 12),
               _buildDetailRow('Due Date', _getDateLabel(quest.dueDate)),
               const SizedBox(height: 12),
-              _buildDetailRow('Status', quest.status.toString().split('.').last.toUpperCase()),
+              _buildDetailRow('Status',
+                  quest.status.toString().split('.').last.toUpperCase()),
               if (quest.isRepeating) ...[
                 const SizedBox(height: 12),
-                _buildDetailRow('Repeating On', quest.repeatedDays.map((day) {
-                  final days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-                  return days[day];
-                }).join(', ')),
+                _buildDetailRow(
+                    'Repeating On',
+                    quest.repeatedDays.map((day) {
+                      final days = [
+                        'Mon',
+                        'Tue',
+                        'Wed',
+                        'Thu',
+                        'Fri',
+                        'Sat',
+                        'Sun'
+                      ];
+                      return days[day];
+                    }).join(', ')),
               ],
             ],
           ),
@@ -850,7 +880,8 @@ class _QuestScreenState extends State<QuestScreen> {
           flex: 2,
           child: Text(
             label,
-            style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+                color: Colors.white70, fontWeight: FontWeight.bold),
           ),
         ),
         Expanded(
@@ -866,7 +897,8 @@ class _QuestScreenState extends State<QuestScreen> {
     );
   }
 
-  void _showEditQuestDialog(BuildContext context, Quest quest, GameService gameService, StorageService storageService) {
+  void _showEditQuestDialog(BuildContext context, Quest quest,
+      GameService gameService, StorageService storageService) {
     final titleController = TextEditingController(text: quest.title);
     final descController = TextEditingController(text: quest.description);
     String selectedZone = quest.primaryStat;
@@ -880,7 +912,8 @@ class _QuestScreenState extends State<QuestScreen> {
       builder: (dialogContext) => StatefulBuilder(
         builder: (dialogContext, setDialogState) => AlertDialog(
           backgroundColor: const Color(0xFF1F2937),
-          title: const Text('Edit Quest', style: TextStyle(color: Colors.white)),
+          title:
+              const Text('Edit Quest', style: TextStyle(color: Colors.white)),
           insetPadding: const EdgeInsets.all(16),
           content: SingleChildScrollView(
             child: Column(
@@ -904,7 +937,8 @@ class _QuestScreenState extends State<QuestScreen> {
                   decoration: InputDecoration(
                     hintText: 'Description',
                     hintStyle: const TextStyle(color: Colors.white54),
-                    prefixIcon: const Icon(Icons.description, color: Colors.amber),
+                    prefixIcon:
+                        const Icon(Icons.description, color: Colors.amber),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -919,9 +953,13 @@ class _QuestScreenState extends State<QuestScreen> {
                           labelText: 'Stat',
                           labelStyle: const TextStyle(color: Colors.amber),
                         ),
-                        items: GameConfig.STAT_NAMES.map((zone) => DropdownMenuItem(value: zone, child: Text(zone))).toList(),
+                        items: GameConfig.STAT_NAMES
+                            .map((zone) => DropdownMenuItem(
+                                value: zone, child: Text(zone)))
+                            .toList(),
                         onChanged: (value) {
-                          if (value != null) setDialogState(() => selectedZone = value);
+                          if (value != null)
+                            setDialogState(() => selectedZone = value);
                         },
                       ),
                     ),
@@ -935,11 +973,19 @@ class _QuestScreenState extends State<QuestScreen> {
                           labelText: 'Rarity',
                           labelStyle: const TextStyle(color: Colors.amber),
                         ),
-                        items: ['common', 'uncommon', 'rare', 'epic', 'legendary']
-                            .map((r) => DropdownMenuItem(value: r, child: Text(r)))
+                        items: [
+                          'common',
+                          'uncommon',
+                          'rare',
+                          'epic',
+                          'legendary'
+                        ]
+                            .map((r) =>
+                                DropdownMenuItem(value: r, child: Text(r)))
                             .toList(),
                         onChanged: (value) {
-                          if (value != null) setDialogState(() => selectedRarity = value);
+                          if (value != null)
+                            setDialogState(() => selectedRarity = value);
                         },
                       ),
                     ),
@@ -967,7 +1013,8 @@ class _QuestScreenState extends State<QuestScreen> {
                 ),
                 if (quest.isRepeating) ...[
                   const SizedBox(height: 16),
-                  const Text('Repeat On:', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                  const Text('Repeat On:',
+                      style: TextStyle(color: Colors.white70, fontSize: 12)),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -989,7 +1036,9 @@ class _QuestScreenState extends State<QuestScreen> {
                         backgroundColor: Colors.grey[800],
                         selectedColor: Colors.amber.withOpacity(0.7),
                         labelStyle: TextStyle(
-                          color: selectedDays.contains(index) ? Colors.black : Colors.white,
+                          color: selectedDays.contains(index)
+                              ? Colors.black
+                              : Colors.white,
                         ),
                       ),
                     ),
@@ -1001,7 +1050,8 @@ class _QuestScreenState extends State<QuestScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel', style: TextStyle(color: Colors.white70)),
+              child:
+                  const Text('Cancel', style: TextStyle(color: Colors.white70)),
             ),
             ElevatedButton.icon(
               onPressed: () {
@@ -1019,7 +1069,9 @@ class _QuestScreenState extends State<QuestScreen> {
                 storageService.saveQuests(gameService.allQuests);
                 Navigator.pop(dialogContext);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Quest "${titleController.text}" updated!')),
+                  SnackBar(
+                      content:
+                          Text('Quest "${titleController.text}" updated!')),
                 );
               },
               icon: const Icon(Icons.save),
@@ -1031,12 +1083,14 @@ class _QuestScreenState extends State<QuestScreen> {
     );
   }
 
-  void _showDeleteConfirmation(BuildContext context, Quest quest, GameService gameService, StorageService storageService) {
+  void _showDeleteConfirmation(BuildContext context, Quest quest,
+      GameService gameService, StorageService storageService) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: const Color(0xFF1F2937),
-        title: const Text('Delete Quest?', style: TextStyle(color: Colors.white)),
+        title:
+            const Text('Delete Quest?', style: TextStyle(color: Colors.white)),
         content: Text(
           'Are you sure you want to delete "${quest.title}"? This action cannot be undone.',
           style: const TextStyle(color: Colors.white70),
@@ -1044,7 +1098,8 @@ class _QuestScreenState extends State<QuestScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel', style: TextStyle(color: Colors.white70)),
+            child:
+                const Text('Cancel', style: TextStyle(color: Colors.white70)),
           ),
           ElevatedButton(
             onPressed: () {

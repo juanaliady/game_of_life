@@ -7,7 +7,7 @@ class GameService {
   late Character character;
   late List<Quest> allQuests;
   late List<Achievement> achievements;
-  
+
   // Track last daily generation to ensure only once per day
   DateTime? lastGenerationDate;
 
@@ -111,12 +111,12 @@ class GameService {
   /// Create a new quest
   void createQuest(Quest quest) {
     allQuests.add(quest);
-    
+
     // If it's a repeating quest, generate instances for next 3 days
     if (quest.isRepeating) {
       generateRepeatedQuestsForToday();
     }
-    
+
     _questsController.add(allQuests);
   }
 
@@ -140,7 +140,7 @@ class GameService {
 
     // Apply rewards even though it's late
     quest.completeExpired();
-    
+
     // Apply XP and rewards
     final xpReward = quest.getXPReward();
     final levelUp = character.addXP(xpReward);
@@ -177,7 +177,8 @@ class GameService {
   }
 
   /// Update an existing quest
-  bool updateQuest(String questId, {
+  bool updateQuest(
+    String questId, {
     required String title,
     required String description,
     required String primaryStat,
@@ -198,7 +199,7 @@ class GameService {
     quest.baseXP = baseXP;
     quest.baseGold = baseGold;
     quest.dueDate = dueDate;
-    
+
     if (quest.isRepeating && repeatedDays != null) {
       quest.repeatedDays = repeatedDays;
     }
@@ -211,7 +212,7 @@ class GameService {
   bool deleteQuest(String questId) {
     final questIndex = allQuests.indexWhere((q) => q.id == questId);
     if (questIndex == -1) return false;
-    
+
     allQuests.removeAt(questIndex);
     _questsController.add(allQuests);
     return true;
@@ -247,7 +248,7 @@ class GameService {
   /// Returns number of quests created
   int generateRepeatedQuestsForToday() {
     final now = DateTime.now();
-    
+
     // Check if we already generated today
     if (lastGenerationDate != null &&
         lastGenerationDate!.year == now.year &&
@@ -256,21 +257,22 @@ class GameService {
       // Already generated today, skip
       return 0;
     }
-    
+
     // Mark that we're generating today
     lastGenerationDate = now;
-    
+
     int questsCreated = 0;
-    
+
     // Generate quests for next 3 days (today, tomorrow, and day after)
     for (int dayOffset = 0; dayOffset <= 2; dayOffset++) {
       final targetDate = now.add(Duration(days: dayOffset));
       final targetWeekday = targetDate.weekday - 1; // 0=Mon, ..., 6=Sun
-      
+
       // Find all templates scheduled for this day
-      final repeatedQuests = allQuests.where((q) => 
-          q.isRepeating && q.repeatedDays.contains(targetWeekday)).toList();
-      
+      final repeatedQuests = allQuests
+          .where((q) => q.isRepeating && q.repeatedDays.contains(targetWeekday))
+          .toList();
+
       for (var originalQuest in repeatedQuests) {
         // Check if we already created this quest for this specific day
         final existsForDay = allQuests.any((q) =>
@@ -281,7 +283,7 @@ class GameService {
             q.createdDate.month == targetDate.month &&
             q.createdDate.day == targetDate.day &&
             q.id != originalQuest.id);
-        
+
         if (!existsForDay) {
           // Create instance for this specific day
           final dailyQuest = Quest(
@@ -309,24 +311,24 @@ class GameService {
         }
       }
     }
-    
+
     // Mark expired quests (instead of deleting them)
     _markExpiredQuests();
-    
+
     if (questsCreated > 0) {
       _questsController.add(allQuests);
     }
-    
+
     return questsCreated;
   }
-  
+
   /// Mark daily quest instances as expired if past their due date
   /// Keeps them for tracking consistency instead of deleting
   void _markExpiredQuests() {
     final now = DateTime.now();
-    
+
     for (var quest in allQuests) {
-      if (quest.isDaily && 
+      if (quest.isDaily &&
           !quest.isRepeating &&
           !quest.isExpired &&
           quest.dueDate != null &&
@@ -336,15 +338,14 @@ class GameService {
         quest.markAsExpired();
       }
     }
-    
+
     _questsController.add(allQuests);
   }
-  
+
   /// Set the last generation date (used when loading from storage)
   void setLastGenerationDate(DateTime? date) {
     lastGenerationDate = date;
   }
-
 
   /// Get all active quests
   List<Quest> getActiveQuests() {

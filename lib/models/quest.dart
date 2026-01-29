@@ -43,7 +43,7 @@ class Quest {
   bool isRepeating;
   List<int> repeatedDays; // 0=Monday, 1=Tuesday, ..., 6=Sunday
   List<DateTime> completionHistory;
-  
+
   /// Track if quest has expired (past due date)
   bool isExpired; // Set to true when dueDate passes without completion
 
@@ -287,9 +287,8 @@ class Quest {
           : null,
       isDaily: json['isDaily'] as bool? ?? false,
       isRepeating: json['isRepeating'] as bool? ?? false,
-      repeatedDays: (json['repeatedDays'] as List? ?? [])
-          .map((d) => d as int)
-          .toList(),
+      repeatedDays:
+          (json['repeatedDays'] as List? ?? []).map((d) => d as int).toList(),
       completionHistory: (json['completionHistory'] as List? ?? [])
           .map((d) => DateTime.parse(d as String))
           .toList(),
